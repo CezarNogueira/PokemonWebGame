@@ -209,21 +209,25 @@ export default function Battle({
 
     if (eMove.kind === "heal") {
       const heal = Math.round(enemy.maxHp * (eMove.healPercent ?? 0.3));
-      const newHp = Math.min(enemy.maxHp, enemy.hp + heal);
-      const ne = [...enemies];
-      ne[enemyIdx] = { ...enemy, hp: newHp, movePp: updatedEnemyPp };
-      setEnemies(ne);
+      // usa o estado ATUAL do inimigo (não o snapshot do início do turno),
+      // senão o dano que o jogador acabou de causar seria desfeito
+      setEnemies((prev) => {
+        const ne = [...prev];
+        const cur = ne[enemyIdx];
+        ne[enemyIdx] = { ...cur, hp: Math.min(cur.maxHp, cur.hp + heal), movePp: updatedEnemyPp };
+        return ne;
+      });
       addLog(`${enemySpecies.name} usou ${eMove.name} e recuperou ${heal} de HP!`, "foe");
       setPhase("player");
       setMenu("root");
       return;
     }
-    // aplica consumo de PP no inimigo antes de calcular dano
-    {
-      const nePp = [...enemies];
-      nePp[enemyIdx] = { ...enemy, movePp: updatedEnemyPp };
-      setEnemies(nePp);
-    }
+    // aplica consumo de PP no inimigo preservando o HP atual
+    setEnemies((prev) => {
+      const ne = [...prev];
+      ne[enemyIdx] = { ...ne[enemyIdx], movePp: updatedEnemyPp };
+      return ne;
+    });
     const { dmg, crit, eff } = calcDamage(
       enemy.stats, enemy.level, eMove, act.stats, activeSpecies.types, enemySpecies.types
     );

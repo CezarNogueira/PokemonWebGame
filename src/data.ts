@@ -1202,7 +1202,7 @@ export const CITIES: City[] = [
           { speciesId: 148, minLevel: 48, maxLevel: 56, weight: 8 },
           { speciesId: 143, minLevel: 50, maxLevel: 58, weight: 5 },
         ],
-        legendaryChance: 0.01,
+        legendaryChance: 0.20,
         legendaryPool: [150, 151],
       },
       {
@@ -1216,7 +1216,7 @@ export const CITIES: City[] = [
           { speciesId: 131, minLevel: 34, maxLevel: 40, weight: 15 },
           { speciesId: 72, minLevel: 30, maxLevel: 36, weight: 18 },
         ],
-        legendaryChance: 0.01,
+        legendaryChance: 0.20,
         legendaryPool: [144],
       },
     ],
@@ -1248,7 +1248,7 @@ export const CITIES: City[] = [
           { speciesId: 125, minLevel: 26, maxLevel: 32, weight: 12 },
           { speciesId: 25, minLevel: 20, maxLevel: 26, weight: 9 },
         ],
-        legendaryChance: 0.01,
+        legendaryChance: 0.20,
         legendaryPool: [145],
       },
     ],
@@ -1282,7 +1282,7 @@ export const CITIES: City[] = [
           { speciesId: 78, minLevel: 34, maxLevel: 40, weight: 10 },
           { speciesId: 59, minLevel: 34, maxLevel: 40, weight: 8 },
         ],
-        legendaryChance: 0.01,
+        legendaryChance: 0.20,
         legendaryPool: [146],
       },
     ],
@@ -1338,8 +1338,8 @@ export const CITIES: City[] = [
       { speciesId: 128, minLevel: 30, maxLevel: 34, weight: 8 },
       { speciesId: 147, minLevel: 30, maxLevel: 34, weight: 4 },
     ],
-    // 1% de chance de encontrar um lendário da 1ª geração na Zona Safari
-    legendaryChance: 0.01,
+    // 20% de chance de encontrar um lendário da 1ª geração na Zona Safari
+    legendaryChance: 0.20,
     legendaryPool: [144, 145, 146, 151],
     specialAreas: [
       {
@@ -1353,7 +1353,7 @@ export const CITIES: City[] = [
           { speciesId: 129, minLevel: 24, maxLevel: 30, weight: 18 },
           { speciesId: 131, minLevel: 32, maxLevel: 38, weight: 12 },
         ],
-        legendaryChance: 0.01,
+        legendaryChance: 0.20,
         legendaryPool: [144, 145, 146, 151],
       },
     ],
